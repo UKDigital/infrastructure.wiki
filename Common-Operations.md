@@ -1,5 +1,11 @@
 From time to time, common issues occur, and you need an operational procedure. Sometimes the operation procedure is hard to find. In times like this, have a look here. 
 
+## Delete all exited containers
+
+```
+# docker rm $(docker ps -aq -f status=exited)
+```
+
 ## Recover etcd member
 
 1. Stop the nonworking process and remove the local cache.
