@@ -6,6 +6,86 @@ From time to time, common issues occur, and you need an operational procedure. S
 # docker rm $(docker ps -aq -f status=exited)
 ```
 
+## [Add a NIC](https://docs.microsoft.com/en-us/cli/azure/vm/nic?toc=%2Fazure%2Fvirtual-network%2Ftoc.json&view=azure-cli-latest#add) to an instance
+
+In order to edit a machine with a single network interface, the machine must be stopped-deallocated. 
+
+```
+justin_cook@Azure:~$ az vm stop -g OpenShiftV3_dev3 --name ukdigitalawx01
+{
+  "endTime": "2017-11-16T15:38:10.452328+00:00",
+  "error": null,
+  "name": "cdbced52-b249-4e90-af29-c7658669b458",
+  "startTime": "2017-11-16T15:37:49.295939+00:00",
+  "status": "Succeeded”
+}
+justin_cook@Azure:~$ az vm deallocate -g OpenShiftV3_dev3 --name ukdigitalawx01
+{
+  "endTime": "2017-11-16T15:49:27.535009+00:00",
+  "error": null,
+  "name": "1240a2b0-de6f-46bc-996a-653627255c3f",
+  "startTime": "2017-11-16T15:49:26.050602+00:00",
+  "status": "Succeeded"
+}
+```
+
+At this point, you can list the attached NICs. If you need to -- and you most certainly will -- detach one before you add one, then this will be necessary.
+
+```
+justin_cook@Azure:~$ az vm nic list -g OpenShiftV3_dev3 --vm-name ukdigitalawx01
+[
+  {
+    "id": "/subscriptions/58d88898-e823-4471-93fd-7b16a05b60e1/resourceGroups/OpenShiftV3_dev3/providers/Microsoft.Network/networkInterfaces/ukdigitalawx01857",
+    "primary": null,
+    "resourceGroup": "OpenShiftV3_dev3"
+  }
+]
+```
+
+An instance must have a NIC attached. So, before you remove the attached NIC, attach the new NIC.
+
+```
+justin_cook@Azure:~$ az vm nic add -g OpenShiftV3_dev3 --vm-name ukdigitalawx01 --nics ukdigitalawx01-nic
+[
+  {
+    "id": "/subscriptions/58d88898-e823-4471-93fd-7b16a05b60e1/resourceGroups/OpenShiftV3_dev3/providers/Microsoft.Network/networkInterfaces/ukdigitalawx01857",
+    "primary": true,
+    "resourceGroup": "OpenShiftV3_dev3"
+  },
+  {
+    "id": "/subscriptions/58d88898-e823-4471-93fd-7b16a05b60e1/resourceGroups/OpenShiftV3_dev3/providers/Microsoft.Network/networkInterfaces/ukdigitalawx01-nic",
+    "primary": false,
+    "resourceGroup": "OpenShiftV3_dev3"
+  }
+]
+```
+
+Detach the NIC.
+
+```
+justin_cook@Azure:~$ az vm nic remove -g OpenShiftV3_dev3 --vm-name ukdigitalawx01 --nics ukdigitalawx01857
+[
+  {
+    "id": "/subscriptions/58d88898-e823-4471-93fd-7b16a05b60e1/resourceGroups/OpenShiftV3_dev3/providers/Microsoft.Network/networkInterfaces/ukdigitalawx01-nic",
+    "primary": true,
+    "resourceGroup": "OpenShiftV3_dev3"
+  }
+]
+```
+
+Finally, start the machine.
+
+```
+justin_cook@Azure:~$ az vm start -g OpenShiftV3_dev3 --name ukdigitalawx01
+{
+  "endTime": "2017-11-16T15:53:49.849385+00:00",
+  "error": null,
+  "name": "75aa8596-def1-4a21-baf3-9a52086794ee",
+  "startTime": "2017-11-16T15:53:04.520957+00:00",
+  "status": "Succeeded"
+}
+```
+
 ## Recover etcd member
 
 1. Stop the nonworking process and remove the local cache.
