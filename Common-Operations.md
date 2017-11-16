@@ -86,6 +86,14 @@ justin_cook@Azure:~$ az vm start -g OpenShiftV3_dev3 --name ukdigitalawx01
 }
 ```
 
+## Add a host to IPA server
+
+```
+# yum install ipa-client
+...
+# ipa-client-install --domain=paas.education.gov.uk.test --enable-dns-updates --mkhomedir -padmin@PAAS.EDUCATION.GOV.UK.TEST --realm=PAAS.EDUCATION.GOV.UK.TEST --force-ntpd
+```
+
 ## Recover etcd member
 
 1. Stop the nonworking process and remove the local cache.
