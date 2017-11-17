@@ -34,7 +34,64 @@ Bring up the storage router
 
 Attach some VHD to each node in the cluster - disks must be of the same size and attached to every host.
 
-Edit a topo file and customise to suit devices
+Edit a topo file and customise to suit devices:
+
+    {
+    "clusters": [
+        {
+            "nodes": [
+                {
+                    "node": {
+                        "hostnames": {
+                            "manage": [
+                                "ukdigitalsom01.paas.education.gov.uk.test"
+                            ],
+                            "storage": [
+                                "10.100.20.21"
+                            ]
+                        },
+                        "zone": 1
+                    },
+                    "devices": [
+                        "/dev/sdc"
+                    ]
+                },
+                {
+                    "node": {
+                        "hostnames": {
+                            "manage": [
+                                "ukdigitalsom02.paas.education.gov.uk.test"
+                            ],
+                            "storage": [
+                                "10.100.20.22"
+                            ]
+                        },
+                        "zone": 2
+                    },
+                    "devices": [
+                        "/dev/sdc"
+                    ]
+                },
+                {
+                    "node": {
+                        "hostnames": {
+                            "manage": [
+                                "ukdigitalsom03.paas.education.gov.uk.test"
+                            ],
+                            "storage": [
+                                "10.100.20.23"
+                            ]
+                        },
+                        "zone": 3
+                    },
+                    "devices": [
+                        "/dev/sdc"
+                    ]
+                }
+            ]
+        }
+    ]
+    }
 
 
 Deploy the cluster:
