@@ -9,7 +9,7 @@ Enable the repo
 
 Install the client and deploy tool
 
-yum install cns-deploy heketi-client
+    yum install cns-deploy heketi-client
 
 Install these iptables rules on all hosts in the storage cluster
 
