@@ -1,0 +1,51 @@
+CNS Storage is provided by RedHat and wraps gluster into pods, using Heketi as a "broker"
+
+Basic install and config below and maybe some examples :D
+
+
+Enable the repo 
+
+# subscription-manager repos --enable=rh-gluster-3-for-rhel-7-server-rpms
+
+Install the client and deploy tool
+
+yum install cns-deploy heketi-client
+
+Install these iptables rules on all hosts in the storage cluster
+
+
+    -A OS_FIREWALL_ALLOW -p tcp -m state --state NEW -m tcp --dport 24007 -j ACCEPT
+    -A OS_FIREWALL_ALLOW -p tcp -m state --state NEW -m tcp --dport 24008 -j ACCEPT
+    -A OS_FIREWALL_ALLOW -p tcp -m state --state NEW -m tcp --dport 2222 -j ACCEPT
+    -A OS_FIREWALL_ALLOW -p tcp -m state --state NEW -m multiport --dports 49152:49664 -j ACCEPT
+
+
+Create a new Openshift project called "gluster-storage"
+
+Give privs to the containers
+
+    oadm policy add-scc-to-user privileged -z default
+    oadm policy add-scc-to-user privileged -z router
+
+
+Bring up the storage router
+
+    oadm router storage-project-router --replicas=1
+
+Attach some VHD to each node in the cluster - disks must be of the same size and attached to every host.
+
+Edit a topo file and customise to suit devices
+
+
+Deploy the cluster:
+
+
+cns-deploy -n gluster-storage -g topology.json
+
+If the DNS was right, this worked.
+
+
+
+
+
+
