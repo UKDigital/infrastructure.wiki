@@ -40,7 +40,7 @@ Edit a topo file and customise to suit devices
 Deploy the cluster:
 
 
-cns-deploy -n gluster-storage -g topology.json
+    cns-deploy -n gluster-storage -g topology.json
 
 If the DNS was right, this worked.
 
