@@ -44,7 +44,7 @@ Edit a topo file and customise to suit devices:
                     "node": {
                         "hostnames": {
                             "manage": [
-                                "ukdigitalsom01.paas.education.gov.uk.test"
+                                "ukdigitalsom01.ukdigital.test"
                             ],
                             "storage": [
                                 "10.100.20.21"
@@ -60,7 +60,7 @@ Edit a topo file and customise to suit devices:
                     "node": {
                         "hostnames": {
                             "manage": [
-                                "ukdigitalsom02.paas.education.gov.uk.test"
+                                "ukdigitalsom02.ukdigital.test"
                             ],
                             "storage": [
                                 "10.100.20.22"
@@ -76,7 +76,7 @@ Edit a topo file and customise to suit devices:
                     "node": {
                         "hostnames": {
                             "manage": [
-                                "ukdigitalsom03.paas.education.gov.uk.test"
+                                "ukdigitalsom03.ukdigital.test"
                             ],
                             "storage": [
                                 "10.100.20.23"
