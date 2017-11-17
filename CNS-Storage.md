@@ -5,7 +5,7 @@ Basic install and config below and maybe some examples :D
 
 Enable the repo 
 
-# subscription-manager repos --enable=rh-gluster-3-for-rhel-7-server-rpms
+    subscription-manager repos --enable=rh-gluster-3-for-rhel-7-server-rpms
 
 Install the client and deploy tool
 
