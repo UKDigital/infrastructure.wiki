@@ -22,13 +22,13 @@ Install these iptables rules on all hosts in the storage cluster
 
 Create a new Openshift project called "gluster-storage"
 
-Give privs to the containers
+Give privs to the containers,
 
     oadm policy add-scc-to-user privileged -z default
     oadm policy add-scc-to-user privileged -z router
 
 
-Bring up the storage router
+Bring up the storage router,
 
     oadm router storage-project-router --replicas=1
 
@@ -94,12 +94,12 @@ Edit a topo file and customise to suit devices:
     }
 
 
-Deploy the cluster:
+Deploy the cluster as a privileged OpenShift user:
 
 
     cns-deploy -n gluster-storage -g topology.json
 
-If the DNS was right, this worked.
+--TODO--
 
 
 
