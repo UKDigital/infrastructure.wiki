@@ -158,3 +158,7 @@ You'll also need a service
 Create the service
 
     oc create -f gluster-service.yaml
+
+Verify it was created
+
+    oc get service
