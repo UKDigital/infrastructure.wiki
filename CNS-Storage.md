@@ -99,6 +99,9 @@ Deploy the cluster as a privileged OpenShift user:
 
     cns-deploy -n gluster-storage -g topology.json
 
+
+If deployment failed; check the route to the deploy-heketi pod, cns-deploy looks for "deploy-heketi-{namespace}.example.fqdn" it retrieves the FQDN from Openshift's master config.
+
 --TODO--
 
 
