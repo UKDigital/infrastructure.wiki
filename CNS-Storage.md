@@ -155,4 +155,6 @@ You'll also need a service
       ports:
       - port: 1
 
+
+
     oc create -f gluster-service.yaml
