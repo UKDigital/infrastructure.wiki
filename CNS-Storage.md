@@ -193,5 +193,5 @@ Create 2G volume (or the size of your choice) and output the specification to a 
     ],
     "persistentVolumeReclaimPolicy": "Retain"
     },
-  "status": {}
-    }
+      "status": {}
+        }
