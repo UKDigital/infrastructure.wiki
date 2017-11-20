@@ -138,4 +138,5 @@ To use gluster volumes you must add endpoints to your namespace;
 
 
 Create the endpoint by running:
+    
     oc -f endpoints.yaml
