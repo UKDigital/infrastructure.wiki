@@ -177,7 +177,7 @@ Create 2G volume (or the size of your choice) and output the specification to a 
         "name": "glusterfs-5ebe0572",
         "creationTimestamp": null
     "labels": {
-          "storage-tier": "gold"
+          "storage-tier": "pink"
        }
       },
       "spec": {
