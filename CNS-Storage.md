@@ -115,6 +115,8 @@ Verify the installation was successful;
 
 ## Implementation
 
+### Static provision
+
 To use gluster volumes you must add endpoints to the namespace you wish to use cns within;
 
     apiVersion: v1
