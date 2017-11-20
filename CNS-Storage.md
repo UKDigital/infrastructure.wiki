@@ -1,3 +1,5 @@
+# Gluster CNS
+
 CNS Storage is provided by RedHat and wraps gluster into pods, using Heketi as a "broker"
 
 Basic install and config below and maybe some examples :D
@@ -102,9 +104,9 @@ Deploy the cluster as a privileged OpenShift user:
 
 If deployment failed; check the route to the deploy-heketi pod, cns-deploy looks for "deploy-heketi-{namespace}.example.fqdn" it retrieves the FQDN from Openshift's master config.
 
---TODO--
 
 
+## Implementation
 
 
 
