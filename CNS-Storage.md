@@ -144,3 +144,15 @@ Create the endpoint by running:
 Verify by running:
 
     oc get endpoints
+
+You'll also need a service
+
+    apiVersion: v1
+    kind: Service
+    metadata:
+      name: glusterfs-cluster
+    spec:
+      ports:
+      - port: 1
+
+    oc create -f gluster-service.yaml
