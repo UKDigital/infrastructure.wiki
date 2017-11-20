@@ -164,3 +164,34 @@ Create the service
 Verify it was created
 
     oc get service
+
+Create 2G volume (or the size of your choice) and output the specification to a file 
+
+    heketi-cli volume create --size=2 --persistent-volume-file=pv001.json
+
+
+    {
+      "kind": "PersistentVolume",
+      "apiVersion": "v1",
+      "metadata": {
+        "name": "glusterfs-5ebe0572",
+        "creationTimestamp": null
+    "labels": {
+          "storage-tier": "gold"
+       }
+      },
+      "spec": {
+        "capacity": {
+          "storage": "2Gi"
+    }, 
+    "glusterfs": {
+          "endpoints": "heketi-storage-endpoints",
+          "path": "vol_5ebe0572d580888b82112acdee6749ea"
+    },
+    "accessModes": [
+      "ReadWriteMany"
+    ],
+    "persistentVolumeReclaimPolicy": "Retain"
+    },
+  "status": {}
+    }
