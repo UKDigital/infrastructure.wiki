@@ -107,9 +107,33 @@ Deploy the cluster as a privileged OpenShift user:
 If deployment failed; check the route to the deploy-heketi pod, cns-deploy looks for "deploy-heketi-{namespace}.example.fqdn" it retrieves the FQDN from Openshift's master config.
 
 
+Verify the installation was successful;
+
+    export  HEKETI_CLI_SERVER=http://heketi-<project_name>.<sub_domain_name>
+    heketi-cli topology info
+
 
 ## Implementation
 
+To use gluster volumes you must add endpoints to your namespace;
+
+    apiVersion: v1
+    kind: Endpoints
+    metadata:
+    name: glusterfs-cluster
+    subsets:
+    - addresses:
+    - ip: 10.100.20.21
+    ports:
+      - port: 1
+    - addresses:
+      - ip: 10.100.20.22
+      ports:
+      - port: 1
+    - addresses:
+      - ip: 10.100.20.23
+      ports:
+      - port: 1
 
 
 
