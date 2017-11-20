@@ -34,7 +34,7 @@ Bring up the storage router,
 
 Attach some VHD to each node in the cluster - disks must be of the same size and attached to every host.
 
-Edit a topo file and customise to suit devices:
+Edit a topo file and customise to suit hosts and devices:
 
     {
     "clusters": [
