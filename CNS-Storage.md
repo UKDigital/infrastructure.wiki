@@ -115,7 +115,7 @@ Verify the installation was successful;
 
 ## Implementation
 
-To use gluster volumes you must add endpoints to your namespace;
+To use gluster volumes you must add endpoints to the namespace you wish to use cns within;
 
     apiVersion: v1
     kind: Endpoints
@@ -140,3 +140,7 @@ To use gluster volumes you must add endpoints to your namespace;
 Create the endpoint by running:
     
     oc -f endpoints.yaml
+
+Verify by running:
+
+    oc get endpoints
