@@ -4,8 +4,10 @@ CNS Storage is provided by RedHat and wraps Gluster into pods, using Heketi as a
 
 
 [[Installation|CNS-Storage#installation]]
+
 [[Implementation|CNS-Storage#implementation]]
-  [[Static provisioning|CNS-Storage#Static provision]]
+ 
+ [[Static provisioning|CNS-Storage#static provision]]
 
 ## Installation
 
