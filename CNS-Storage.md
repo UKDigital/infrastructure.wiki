@@ -172,7 +172,7 @@ Verify it was created
 
     oc get service
 
-Create 2G volume (or the size of your choice) and output the specification to a file 
+Create 2G volume (or the size of your choice) and output the specification to a file, modify the file and replace the endpoint name. Insert the labels tag as shown.
 
     heketi-cli volume create --size=2 --persistent-volume-file=pv001.json
 
@@ -202,3 +202,28 @@ Create 2G volume (or the size of your choice) and output the specification to a 
     },
       "status": {}
         }
+
+
+Create the PV by running
+
+    oc create -f pv001.json
+
+Check for the PV 
+    
+    oc get pv
+
+Create a persistant volume claim
+
+    apiVersion: v1
+    kind: PersistentVolumeClaim
+    metadata:
+    name: glusterfs-claim-npm
+    spec:
+      accessModes:
+        - ReadWriteMany
+      resources:
+        requests:
+          storage: 2Gi
+        selector:
+          matchLabels:
+            storage-tier: pink
