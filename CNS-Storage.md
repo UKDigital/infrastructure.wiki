@@ -227,3 +227,9 @@ Create a persistant volume claim
         selector:
           matchLabels:
             storage-tier: pink
+
+
+Bind the PVC to the PV
+
+    oc create -f pvc.yaml
+
