@@ -234,4 +234,36 @@ Bind the PVC to the PV
     oc create -f pvc.yaml
 
 
+### Heketi
 
+API reference is here: https://github.com/heketi/heketi/wiki/API
+
+Currently it seems Heketi supports some things via the API and other things via the cli. nice.
+
+
+Querying the state of a brick (Total cap / free space)
+
+    heketi-cli -s http://heketi-gluster-storage.paas.education.gov.uk.test device info dc1abca4ab32827059d525a8d861e6ff
+
+
+This is frustrating due to no "device list" command, I've had to extract the device id from another command
+
+    heketi-cli -s http://heketi-gluster-storage.paas.education.gov.uk.test topology info
+
+    --snip--
+    Nodes:
+
+	Node Id: 63df8b8fc681f9152129d41b36d33d2a
+	State: online
+	Cluster Id: 2592469b66348b5252756d0dbb9e6930
+	Zone: 2
+	Management Hostname: ukdigitalaom02.paas.education.gov.uk.test
+	Storage Hostname: 10.100.1.22
+	Devices:
+		Id:dc1abca4ab32827059d525a8d861e6ff   Name:/dev/sdd            State:online    Size (GiB):249     
+    Used (GiB):27      Free (GiB):222
+			Bricks:
+				Id:ab3f63d02f66c55e107d6b41cb97592b   Size (GiB):2       Path: 
+    /var/lib/heketi/mounts/vg_dc1abca4ab32827059d525a8d861e6ff/brick_ab3f63d02f66c55e107d6b41cb97592b/brick
+				Id:f504a6edcfc23799cb74c3322c7347a2   Size (GiB):25      Path: 
+    /var/lib/heketi/mounts/vg_dc1abca4ab32827059d525a8d861e6ff/brick_f504a6edcfc23799cb74c3322c7347a2/brick
