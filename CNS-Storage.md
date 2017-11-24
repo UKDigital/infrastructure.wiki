@@ -241,7 +241,7 @@ API reference is here: https://github.com/heketi/heketi/wiki/API
 Currently it seems Heketi supports some things via the API and other things via the cli. nice.
 
 
-Querying the state of a brick (Total cap / free space)
+##Querying the state of a brick (Total cap / free space)
 
     heketi-cli -s http://heketi-gluster-storage.paas.education.gov.uk.test device info dc1abca4ab32827059d525a8d861e6ff
 
@@ -267,3 +267,66 @@ This is frustrating due to no "device list" command, I've had to extract the dev
     /var/lib/heketi/mounts/vg_dc1abca4ab32827059d525a8d861e6ff/brick_ab3f63d02f66c55e107d6b41cb97592b/brick
 				Id:f504a6edcfc23799cb74c3322c7347a2   Size (GiB):25      Path: 
     /var/lib/heketi/mounts/vg_dc1abca4ab32827059d525a8d861e6ff/brick_f504a6edcfc23799cb74c3322c7347a2/brick
+
+## adding bricks
+
+There's two ways to do this, my preferred way is to add to the topology.json file as this keeps a static representation of deployment.
+
+Here's a sample topology file based on a real dev cluster
+
+    {
+    "clusters": [
+        {
+            "nodes": [
+                {
+                    "node": {
+                        "hostnames": {
+                            "manage": [
+                                "ukdigitalaom01.paas.education.gov.uk.test"
+                            ],
+                            "storage": [
+                                "10.100.1.21"
+                            ]
+                        },
+                        "zone": 1
+                    },
+                    "devices": [
+                        "/dev/sdc"
+                    ]
+                },
+                {
+                    "node": {
+                        "hostnames": {
+                            "manage": [
+                                "ukdigitalaom02.paas.education.gov.uk.test"
+                            ],
+                            "storage": [
+                                "10.100.1.22"
+                            ]
+                        },
+                        "zone": 2
+                    },
+                    "devices": [
+                        "/dev/sdc"
+                    ]
+                },
+                {
+                    "node": {
+                        "hostnames": {
+                            "manage": [
+                                "ukdigitalaom03.paas.education.gov.uk.test"
+                            ],
+                            "storage": [
+                                "10.100.1.23"
+                            ]
+                        },
+                        "zone": 3
+                    },
+                    "devices": [
+                        "/dev/sdc"
+                    ]
+                }
+            ]
+        }
+    ]
+    }
