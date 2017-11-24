@@ -346,3 +346,21 @@ Here's a sample topology file based on a real dev cluster
     ]
     }
 
+## Configuring Heketi / Gluster dynamic provisioning 
+
+It's possible to configure Heketi so when a PVC is requested for a new application the provisioning and creation of a new GlusterFS volume and associated PV object is dynamic.
+
+First, you'll need to create a Storage class for Glusters dynamic provisioner.
+
+
+    apiVersion: storage.k8s.io/v1beta1
+    kind: StorageClass
+    metadata:
+    name: ukdigital-gluster  
+     provisioner: kubernetes.io/glusterfs  
+     parameters:
+      endpoint: "heketi-storage-endpoints"  
+      resturl: "http://heketi-gluster-storage.ukdigital.test"  
+      restuser: "nigel"  
+      restuserkey: "It's a big secret"
+
