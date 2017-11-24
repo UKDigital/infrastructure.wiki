@@ -233,3 +233,5 @@ Bind the PVC to the PV
 
     oc create -f pvc.yaml
 
+
+
