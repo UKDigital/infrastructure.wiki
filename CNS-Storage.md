@@ -245,7 +245,7 @@ Currently it seems Heketi supports some things via the API and other things via 
 
 ## Querying the state of a brick (Total cap / free space)
 
-    heketi-cli -s http://heketi-gluster-storage.paas.education.gov.uk.test topology info
+    heketi-cli -s http://heketi-gluster-storage.ukdigital.test topology info
 
     --snip--
     Nodes:
