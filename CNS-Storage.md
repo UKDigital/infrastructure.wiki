@@ -245,11 +245,6 @@ Currently it seems Heketi supports some things via the API and other things via 
 
 ## Querying the state of a brick (Total cap / free space)
 
-    heketi-cli -s http://heketi-gluster-storage.ukdigital.test device info dc1abca4ab32827059d525a8d861e6ff
-
-
-This is frustrating due to no "device list" command, I've had to extract the device id from another command
-
     heketi-cli -s http://heketi-gluster-storage.paas.education.gov.uk.test topology info
 
     --snip--
@@ -269,6 +264,24 @@ This is frustrating due to no "device list" command, I've had to extract the dev
     /var/lib/heketi/mounts/vg_dc1abca4ab32827059d525a8d861e6ff/brick_ab3f63d02f66c55e107d6b41cb97592b/brick
 				Id:f504a6edcfc23799cb74c3322c7347a2   Size (GiB):25      Path: 
     /var/lib/heketi/mounts/vg_dc1abca4ab32827059d525a8d861e6ff/brick_f504a6edcfc23799cb74c3322c7347a2/brick
+
+
+You can then find more detailed info using 
+
+    heketi-cli -s http://heketi-gluster-storage.ukdigital.test device info dc1abca4ab32827059d525a8d861e6ff
+    Device Id: dc1abca4ab32827059d525a8d861e6ff
+    Name: /dev/sdd
+    State: online
+    Size (GiB): 249
+    Used (GiB): 27
+    Free (GiB): 222
+    Bricks:
+    Id:ab3f63d02f66c55e107d6b41cb97592b   Size (GiB):2       Path: 
+    /var/lib/heketi/mounts/vg_dc1abca4ab32827059d525a8d861e6ff/brick_ab3f63d02f66c55e107d6b41cb97592b/brick
+    Id:f504a6edcfc23799cb74c3322c7347a2   Size (GiB):25      Path: 
+    /var/lib/heketi/mounts/vg_dc1abca4ab32827059d525a8d861e6ff/brick_f504a6edcfc23799cb74c3322c7347a2/brick
+
+
 
 ## adding bricks
 
