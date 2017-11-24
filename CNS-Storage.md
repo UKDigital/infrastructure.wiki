@@ -359,8 +359,9 @@ First, you'll need to create a Storage class for Glusters dynamic provisioner.
     name: ukdigital-gluster  
      provisioner: kubernetes.io/glusterfs  
      parameters:
-      endpoint: "heketi-storage-endpoints"  
-      resturl: "http://heketi-gluster-storage.ukdigital.test"  
-      restuser: "nigel"  
-      restuserkey: "It's a big secret"
+      resturl: "http://heketi-gluster-storage.ukdigital.test"
+      restuser: "admin"
+      secretNamespace: "default"
+      secretName: "heketi-secret"
+      
 
