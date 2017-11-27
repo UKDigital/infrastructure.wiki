@@ -374,7 +374,7 @@ Now a PVC can be created specifying our storage class
       "kind": "PersistentVolumeClaim",
       "apiVersion": "v1",
       "metadata": {
-      "name": "claim1",
+      "name": "gluster-claim-001",
       "annotations": {
         "volume.beta.kubernetes.io/storage-class": "ukdigital-gluster"
         }
@@ -392,3 +392,23 @@ Now a PVC can be created specifying our storage class
     }
 
 
+You can now utilise the claim in a pod, an example basic claim in a busybox pod is shown below
+
+    apiVersion: v1
+    kind: Pod
+    metadata:
+      name: busybox
+    spec:
+      containers:
+        - image: busybox
+          command:
+            - sleep
+            - "3600"
+          name: busybox
+          volumeMounts:
+            - mountPath: /usr/share/busybox
+              name: glusterpvc-test
+      volumes:
+        - name: glusterpvc-test
+          persistentVolumeClaim:
+            claimName: gluster-claim-001
