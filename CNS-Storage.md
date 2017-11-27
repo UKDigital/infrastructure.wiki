@@ -361,7 +361,34 @@ First, you'll need to create a Storage class for Glusters dynamic provisioner.
      parameters:
       resturl: "http://heketi-gluster-storage.ukdigital.test"
       restuser: "admin"
-      secretNamespace: "default"
-      secretName: "heketi-secret"
       
+
+
+After you create the class within OpenShift you can verify with 
+
+    oc describe storageclass ukdigital-gluster
+
+Now a PVC can be created specifying our storage class
+
+      {
+      "kind": "PersistentVolumeClaim",
+      "apiVersion": "v1",
+      "metadata": {
+      "name": "claim1",
+      "annotations": {
+        "volume.beta.kubernetes.io/storage-class": "ukdigital-gluster"
+        }
+      },
+      "spec": {
+        "accessModes": [
+          "ReadWriteOnce"
+        ],
+        "resources": {
+          "requests": {
+            "storage": "4Gi"
+          }
+        }
+  }
+}
+
 
