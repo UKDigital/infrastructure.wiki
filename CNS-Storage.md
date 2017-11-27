@@ -388,7 +388,7 @@ Now a PVC can be created specifying our storage class
             "storage": "4Gi"
           }
         }
-  }
-}
+      }
+    }
 
 
