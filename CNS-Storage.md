@@ -1,6 +1,6 @@
 # Gluster CNS
 
-CNS Storage is provided by RedHat and wraps Gluster into pods, using Heketi as a "broker"
+CNS Storage is provided by RedHat and wraps Gluster into pods, Heketi is used as an API to GlusterFS.
 
 
 [[Installation|CNS-Storage#installation]]
